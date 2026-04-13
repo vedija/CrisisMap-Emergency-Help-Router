@@ -1,0 +1,78 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>CrisisMap Dashboard</title>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Socket.IO client -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <div class="top-bar">
+    <span id="welcomeMsg" style="color:#a4b0be; font-size:14px; font-weight:500;"></span>
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <h1>🚨 CrisisMap Emergency Dashboard</h1>
+
+  <p class="subtitle">Select the type of emergency</p>
+
+  <div class="emergency-buttons">
+
+    <button class="medical" onclick="triggerEmergency('Medical')">
+      🏥 Medical
+    </button>
+
+    <button class="fire" onclick="triggerEmergency('Fire')">
+      🔥 Fire
+    </button>
+
+    <button class="crime" onclick="triggerEmergency('Police')">
+      🚓 Police
+    </button>
+
+    <button class="earthquake" onclick="triggerEmergency('Earthquake')">
+      🌍 Earthquake
+    </button>
+
+    <button class="accident" onclick="triggerEmergency('Accident')">
+      💥 Accident
+    </button>
+
+    <button class="fighting" onclick="triggerEmergency('Fighting')">
+      🥊 Fighting
+    </button>
+
+  </div>
+
+  <div id="statusPopup" class="status-popup" style="display:none;">
+    <h2>⏳ Your help is on the way...</h2>
+    <p id="statusMessage">Your request has been sent to the nearest emergency center.</p>
+  </div>
+
+  <div id="mapContainer" style="display:none;">
+    <h3 style="text-align:left;">Live Tracking: Victim Location</h3>
+    <div id="map"></div>
+  </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/authCheck.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
