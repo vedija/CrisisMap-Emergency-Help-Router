@@ -1,9 +1,18 @@
 {
+<<<<<<< HEAD
   "name": "coding-folder",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+=======
+  "name": "server",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+>>>>>>> a891d8a130e20814625d5cf5768272ee35c4dc90
   },
   "keywords": [],
   "author": "",
@@ -12,7 +21,12 @@
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.2.1",
+<<<<<<< HEAD
     "mysql2": "^3.19.0",
     "nodemailer": "^8.0.1"
+=======
+    "nodemailer": "^8.0.4",
+    "socket.io": "^4.8.3"
+>>>>>>> a891d8a130e20814625d5cf5768272ee35c4dc90
   }
 }
